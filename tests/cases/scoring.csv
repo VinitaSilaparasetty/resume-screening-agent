@@ -1,0 +1,9 @@
+case,statuses,weights,expected,why
+all_met,met|met,1|1,1.0,every criterion met earns its full weight
+all_unmet,not_met|not_met,1|1,0.0,nothing met earns nothing
+even_split,met|not_met,1|1,0.5,one of two equal weights met is half
+weighted_met,met|not_met,3|1,0.75,the met criterion holds three of four weight units
+weighted_unmet,not_met|met,3|1,0.25,the unmet criterion holds three of four weight units
+both_partial,partial|partial,1|1,0.5,a partial match earns half weight each
+single_met,met,1,1.0,one met criterion is the whole score
+no_criteria,,,0.0,nothing to judge scores zero rather than erroring
