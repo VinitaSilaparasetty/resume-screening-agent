@@ -1,0 +1,17 @@
+[
+  {
+    "candidate_id": "A",
+    "candidate_name": "Priya Menon",
+    "text": "Built RAG retrieval pipelines in Python. Shipped with CI/CD and MLOps monitoring. Reach me at priya@example.com."
+  },
+  {
+    "candidate_id": "B",
+    "candidate_name": "Sam Okoro",
+    "text": "Python data scientist. Some retrieval work on a side project. No deployment experience yet."
+  },
+  {
+    "candidate_id": "C",
+    "candidate_name": "Lena Fischer",
+    "text": "Frontend engineer in JavaScript and React. Curious about machine learning."
+  }
+]

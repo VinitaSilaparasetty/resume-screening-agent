@@ -1,0 +1,8 @@
+{
+  "title": "Machine Learning Engineer",
+  "criteria": [
+    {"name": "Python", "weight": 2, "keywords": ["python"]},
+    {"name": "RAG systems", "weight": 2, "required": true, "keywords": ["rag", "retrieval"]},
+    {"name": "MLOps", "weight": 1, "keywords": ["mlops", "ci/cd", "deployment"]}
+  ]
+}

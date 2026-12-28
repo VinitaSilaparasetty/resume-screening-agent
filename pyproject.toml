@@ -1,0 +1,68 @@
+[project]
+name = "resume-screening-agent"
+version = "0.1.0"
+description = "Agentic resume screening: redact, assess, score and rank."
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["ruff", "mypy", "pytest", "pytest-cov", "hypothesis", "mutmut", "pre-commit", "nbqa", "jupytext"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-include = ["*.ipynb"]
+extend-exclude = ["tools"]  # the kit's own scripts
+
+[tool.ruff.lint]
+select = [
+  "E", "W",    # PEP 8 layout
+  "F",         # unused imports/variables, undefined names
+  "I",         # sorted imports
+  "N",         # PEP 8 naming
+  "D",         # docstrings (PEP 257)
+  "UP",        # modern Python syntax
+  "B",         # likely bugs
+  "SIM",       # needlessly complex code
+  "ERA",       # commented-out code
+  "BLE",       # blind `except Exception`
+  "S",         # security: hard-coded passwords, shell injection
+  "T20",       # print() in library code
+  "C90",       # functions that are too complex
+  "PLR",       # too many branches/statements, magic numbers
+  "ANN",       # missing type hints
+]
+ignore = ["D100", "D104", "D203", "D213", "PLR0913"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ANN", "PLR2004"]
+"notebooks/**" = ["T20", "D", "ANN"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+disallow_untyped_defs = true
+
+[tool.mutmut]
+# Mutation testing: plants small bugs in src/ and checks a test catches each one.
+# Import your code as "from <package> import ...", never "from src.<package>":
+# mutmut refuses module names that start with "src.".
+source_paths = ["src"]
+also_copy = ["tests"]

@@ -1,0 +1,131 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Choose AI mode",
+      "type": "shell",
+      "command": "python tools/ai_mode.py",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Fix AI tells",
+      "detail": "Fixes the tells that need no judgment (dashes, banners, dividers, numbered steps), then lists what is left",
+      "type": "shell",
+      "command": "python tools/fix_tells.py src tests; python tools/ai_tells.py src tests",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check everything",
+      "type": "shell",
+      "command": "python tools/ai_tells.py src tests notebooks tools --project .",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify change",
+      "detail": "Your own check: all commit checks on every file, then the tests against your case tables",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "python -m uv run pre-commit run --all-files; $c=$LASTEXITCODE; python -m uv run pytest -q; $t=$LASTEXITCODE; if ($t -eq 5) { 'No tests yet: add a case table and a test first'; $t=0 }; if ($c -ne 0 -or $t -ne 0) { 'NOT OK: read the lines above'; exit 1 } else { 'All checks and tests passed' }"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Second-opinion review",
+      "detail": "A different local model reviews your staged (or unstaged) changes",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "tools/review_diff.py"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Mutation test",
+      "detail": "Plants small bugs in src/ and checks a test catches each one (takes minutes)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (Test-Path mutants) { Remove-Item -Recurse -Force mutants }; $env:PYTHONIOENCODING='utf-8'; python -m uv run mutmut run; if ($LASTEXITCODE -ne 0) { 'NOT OK: mutmut did not finish, read the lines above'; exit 1 }; $left = python -m uv run mutmut results; if ($left) { $left; 'Each line above is a planted bug no test caught: add a case to your table that would catch it.'; exit 1 } else { 'All planted bugs were caught' }"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Clear uv cache",
+      "detail": "Frees the download cache; packages download again next time they are needed",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-m",
+        "uv",
+        "cache",
+        "clean"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Rebuild .venv",
+      "detail": "Deletes the project's Python environment and builds it again from uv.lock",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (Test-Path .venv) { Remove-Item -Recurse -Force .venv -ErrorAction Stop }; python -m uv sync; if ($LASTEXITCODE -eq 0) { 'Rebuilt. If VS Code shows Python errors, reload the window.' }"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
