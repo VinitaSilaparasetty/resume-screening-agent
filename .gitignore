@@ -9,6 +9,9 @@ __pycache__/
 htmlcov/
 mutants/
 .ipynb_checkpoints/
+# Local audit trail written by the CLI and service
+*.db
+screenings.db
 # Per-session AI choice from tools/ai_mode.py
 .ai-mode
 # My personal voice guide: used by the AI locally, never published
