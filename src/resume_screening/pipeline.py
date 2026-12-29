@@ -10,21 +10,31 @@ from resume_screening.redaction import redact
 from resume_screening.scoring import is_disqualified, rank, score
 
 
-def screen(resume: Resume, job: JobSpec, assessor: Assessor) -> ScreeningResult:
-    """Redact the resume, assess every criterion, then score the candidate.
-
-    Redaction runs before the assessor sees the text, so the name and contact
-    details cannot reach the verdict.
-    """
+def mask_resume(resume: Resume) -> str:
+    """Return the resume text with the candidate's name and contacts masked."""
     names = (resume.candidate_name,) if resume.candidate_name else ()
-    clean_text = redact(resume.text, names)
-    assessments = tuple(assessor.assess(clean_text, criterion) for criterion in job.criteria)
+    return redact(resume.text, names)
+
+
+def assess_masked(
+    masked_text: str, candidate_id: str, job: JobSpec, assessor: Assessor
+) -> ScreeningResult:
+    """Assess already-redacted text against the job and score the candidate."""
+    assessments = tuple(assessor.assess(masked_text, criterion) for criterion in job.criteria)
     return ScreeningResult(
-        candidate_id=resume.candidate_id,
+        candidate_id=candidate_id,
         score=score(assessments),
         disqualified=is_disqualified(assessments),
         assessments=assessments,
     )
+
+
+def screen(resume: Resume, job: JobSpec, assessor: Assessor) -> ScreeningResult:
+    """Redact the resume, then assess and score it.
+
+    Redaction runs before the assessor, so the name cannot reach the verdict.
+    """
+    return assess_masked(mask_resume(resume), resume.candidate_id, job, assessor)
 
 
 def screen_pool(
