@@ -9,12 +9,15 @@ is absent or unreadable, so an unparseable answer can never inflate a score.
 
 from __future__ import annotations
 
+import logging
 from typing import Protocol
 
+from resume_screening.llm.errors import LlmError
 from resume_screening.models import Assessment, Criterion, Status
 
 _EVIDENCE_TAG = "EVIDENCE:"
 _STATUS_WORDS = {"met": Status.MET, "partial": Status.PARTIAL, "not_met": Status.NOT_MET}
+_LOGGER = logging.getLogger(__name__)
 
 
 class Assessor(Protocol):
@@ -106,3 +109,26 @@ class LlmAssessor:
         """Ask the model for a verdict on `criterion`, parsed strictly."""
         reply = self._client.complete(build_prompt(resume_text, criterion))
         return _parse(reply, criterion)
+
+
+class FallbackAssessor:
+    """Try a primary assessor, falling back to a second one on any LlmError.
+
+    The model path can time out or be unreachable; when it raises, the keyword
+    path still returns a verdict, so a screen never fails because the model is
+    down. A reply that arrived but was unreadable is the LlmAssessor's own
+    concern and already defaults to NOT_MET, so it is not a fallback case.
+    """
+
+    def __init__(self, primary: Assessor, fallback: Assessor) -> None:
+        """Store the preferred assessor and the one used when it raises."""
+        self._primary = primary
+        self._fallback = fallback
+
+    def assess(self, resume_text: str, criterion: Criterion) -> Assessment:
+        """Return the primary verdict, or the fallback's when the primary raises."""
+        try:
+            return self._primary.assess(resume_text, criterion)
+        except LlmError:
+            _LOGGER.warning("model assessor failed; using keyword fallback for %r", criterion.name)
+            return self._fallback.assess(resume_text, criterion)
