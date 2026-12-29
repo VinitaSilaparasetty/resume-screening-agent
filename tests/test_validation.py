@@ -2,6 +2,8 @@ import json
 
 import pytest
 from cases_loader import case_ids, load_cases
+
+from resume_screening.models import Resume
 from resume_screening.validation import (
     MAX_CRITERIA,
     MAX_RESUME_CHARS,
@@ -10,8 +12,6 @@ from resume_screening.validation import (
     validate_job,
     validate_resumes,
 )
-
-from resume_screening.models import Resume
 
 JOB_CASES = load_cases("validation_job")
 RESUME_CASES = load_cases("validation_resumes")

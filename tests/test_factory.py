@@ -1,9 +1,9 @@
 import pytest
 from fakes import AlwaysFailsTransport
-from resume_screening.factory import build_assessor
 
 from resume_screening.assessor import FallbackAssessor, KeywordAssessor
 from resume_screening.config import Settings
+from resume_screening.factory import build_assessor
 from resume_screening.models import Criterion, Status
 
 PYTHON = Criterion(name="python", weight=1, keywords=("python",))

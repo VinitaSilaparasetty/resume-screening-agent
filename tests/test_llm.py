@@ -7,10 +7,10 @@ from fakes import (
     RecordingSleep,
     StubClient,
 )
-from resume_screening.llm.errors import LlmUnavailableError
-from resume_screening.llm.ollama import OllamaChatClient
 
 from resume_screening.assessor import FallbackAssessor, KeywordAssessor, LlmAssessor
+from resume_screening.llm.errors import LlmUnavailableError
+from resume_screening.llm.ollama import OllamaChatClient
 from resume_screening.models import Criterion, Status
 
 BACKOFF_CASES = load_cases("backoff")
