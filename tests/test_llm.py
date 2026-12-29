@@ -1,3 +1,6 @@
+import urllib.error
+import urllib.request
+
 import pytest
 from cases_loader import as_list, case_ids, load_cases
 from fakes import (
@@ -9,8 +12,8 @@ from fakes import (
 )
 
 from resume_screening.assessor import FallbackAssessor, KeywordAssessor, LlmAssessor
-from resume_screening.llm.errors import LlmUnavailableError
-from resume_screening.llm.ollama import OllamaChatClient
+from resume_screening.llm.errors import LlmTimeoutError, LlmUnavailableError
+from resume_screening.llm.ollama import OllamaChatClient, UrllibTransport
 from resume_screening.models import Criterion, Status
 
 BACKOFF_CASES = load_cases("backoff")
@@ -76,3 +79,56 @@ def test_fallback_passes_through_primary_on_success():
     )
     out = assessor.assess("no match here", criterion)
     assert out.status is Status.NOT_MET
+
+
+class _FakeResponse:
+    def __init__(self, raw_bytes):
+        self._raw_bytes = raw_bytes
+
+    def read(self):
+        return self._raw_bytes
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def test_urllib_transport_rejects_non_http_url():
+    with pytest.raises(LlmUnavailableError, match="non-http"):
+        UrllibTransport().post_json("ftp://example.com/x", {"model": "m"}, 1.0)
+
+
+def test_urllib_transport_decodes_response(monkeypatch):
+    monkeypatch.setattr(
+        urllib.request, "urlopen", lambda request, timeout: _FakeResponse(b'{"response": "hi"}')
+    )
+    body = UrllibTransport().post_json("http://127.0.0.1:11434/api/generate", {"model": "m"}, 1.0)
+    assert body == {"response": "hi"}
+
+
+def test_urllib_transport_maps_timeout(monkeypatch):
+    def _raise(request, timeout):
+        raise TimeoutError
+
+    monkeypatch.setattr(urllib.request, "urlopen", _raise)
+    with pytest.raises(LlmTimeoutError):
+        UrllibTransport().post_json("http://127.0.0.1:11434/api/generate", {"model": "m"}, 1.0)
+
+
+def test_urllib_transport_maps_connection_failure(monkeypatch):
+    def _raise(request, timeout):
+        raise urllib.error.URLError("refused")
+
+    monkeypatch.setattr(urllib.request, "urlopen", _raise)
+    with pytest.raises(LlmUnavailableError):
+        UrllibTransport().post_json("http://127.0.0.1:11434/api/generate", {"model": "m"}, 1.0)
+
+
+def test_urllib_transport_rejects_non_object_json(monkeypatch):
+    monkeypatch.setattr(
+        urllib.request, "urlopen", lambda request, timeout: _FakeResponse(b'["not", "object"]')
+    )
+    with pytest.raises(LlmUnavailableError, match="JSON object"):
+        UrllibTransport().post_json("http://127.0.0.1:11434/api/generate", {"model": "m"}, 1.0)
