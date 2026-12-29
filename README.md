@@ -21,7 +21,18 @@ noise can never inflate a score.
 
 ## Run it
     uv sync
-    uv run python -m resume_screening.cli examples/job.json examples/resumes.json
+    uv run resume-screen examples/job.json examples/resumes.json
+
+Or install it and call the command directly:
+
+    pip install resume-screening-agent
+    resume-screen job.json resumes.json
+
+![Example run: three candidates ranked, the third disqualified for a missing required criterion](assets/demo.svg)
+
+The three bundled candidates rank 90%, 70% and 0%. The last is disqualified
+because a required criterion is unmet, so it sorts to the bottom rather than
+competing on its other matches.
 
 ## Model-backed screening
 Implement `ChatClient.complete(prompt)` with your provider's client and pass

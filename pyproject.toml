@@ -1,12 +1,30 @@
 [project]
 name = "resume-screening-agent"
 version = "0.1.0"
-description = "Agentic resume screening: redact, assess, score and rank."
+description = "Agentic resume screening: redact protected signals, assess, score and rank."
+readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vinita Silaparasetty" }]
+keywords = ["agentic-ai", "llm", "resume-screening", "hiring", "fairness"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Libraries",
+  "Operating System :: OS Independent",
+]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/VinitaSilaparasetty/resume-screening-agent"
+Repository = "https://github.com/VinitaSilaparasetty/resume-screening-agent"
+
+[project.scripts]
+resume-screen = "resume_screening.cli:main"
+
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
