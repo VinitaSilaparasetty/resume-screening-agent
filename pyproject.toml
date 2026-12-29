@@ -1,6 +1,6 @@
 [project]
 name = "resume-screening-agent"
-version = "0.1.0"
+version = "0.2.0"
 description = "Agentic resume screening: redact protected signals, assess, score and rank."
 readme = "README.md"
 requires-python = ">=3.11"
