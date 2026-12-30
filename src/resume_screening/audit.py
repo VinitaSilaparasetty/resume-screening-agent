@@ -14,7 +14,7 @@ import sqlite3
 from collections.abc import Callable
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from resume_screening.models import ScreeningResult
 
@@ -68,7 +68,7 @@ class AuditRecord:
 
 def _utc_now() -> str:
     """Current time in UTC as an ISO 8601 string."""
-    return datetime.now(tz=UTC).isoformat()
+    return datetime.now(tz=timezone.utc).isoformat()
 
 
 def record_from_result(
