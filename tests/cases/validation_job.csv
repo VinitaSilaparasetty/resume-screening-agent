@@ -1,0 +1,20 @@
+case,raw,expected
+valid_minimal,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": 1}]}",ok
+valid_full,"{""title"": ""ML"", ""criteria"": [{""name"": ""RAG"", ""weight"": 2, ""required"": true, ""keywords"": [""rag"", ""retrieval""]}]}",ok
+not_object,"[""Engineer""]",root
+missing_title,"{""criteria"": [{""name"": ""Python"", ""weight"": 1}]}",title
+empty_title,"{""title"": ""   "", ""criteria"": [{""name"": ""Python"", ""weight"": 1}]}",title
+title_not_string,"{""title"": 5, ""criteria"": [{""name"": ""Python"", ""weight"": 1}]}",title
+missing_criteria,"{""title"": ""Engineer""}",criteria
+criteria_empty,"{""title"": ""Engineer"", ""criteria"": []}",criteria
+criteria_not_list,"{""title"": ""Engineer"", ""criteria"": ""Python""}",criteria
+criterion_not_object,"{""title"": ""Engineer"", ""criteria"": [""Python""]}",criteria
+criterion_missing_name,"{""title"": ""Engineer"", ""criteria"": [{""weight"": 1}]}",name
+criterion_empty_name,"{""title"": ""Engineer"", ""criteria"": [{""name"": """", ""weight"": 1}]}",name
+criterion_missing_weight,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python""}]}",weight
+criterion_weight_negative,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": -1}]}",weight
+criterion_weight_not_number,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": ""heavy""}]}",weight
+criterion_weight_bool,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": true}]}",weight
+keywords_not_list,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": 1, ""keywords"": ""python""}]}",keywords
+keyword_not_string,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": 1, ""keywords"": [1]}]}",keywords
+required_not_bool,"{""title"": ""Engineer"", ""criteria"": [{""name"": ""Python"", ""weight"": 1, ""required"": ""yes""}]}",required

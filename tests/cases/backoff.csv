@@ -1,0 +1,5 @@
+case,max_attempts,base,expected_sleeps,why
+single_attempt,1,0.5,,one attempt never retries so it never sleeps
+two_attempts,2,0.25,0.25,one retry waits the base delay once
+three_attempts,3,0.5,0.5|1.0,the second retry waits twice the first
+four_attempts,4,1,1|2|4,each retry doubles the previous wait

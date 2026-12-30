@@ -1,0 +1,31 @@
+# Local run: the service wired to a local Ollama, both reproducible.
+# After `docker compose up`, pull the model once:
+#   docker compose exec ollama ollama pull qwen2.5-coder:3b
+# Until it is pulled, the service still answers: it falls back to the keyword
+# assessor when the model is unreachable.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+  app:
+    build: .
+    depends_on:
+      - ollama
+    ports:
+      - "8000:8000"
+    environment:
+      SCREENING_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      SCREENING_MODEL: qwen2.5-coder:3b
+      SCREENING_AUDIT_PATH: /data/screenings.db
+      SCREENING_TIMEOUT_SECONDS: "60"
+    volumes:
+      - audit-data:/data
+
+volumes:
+  ollama-models:
+  audit-data:

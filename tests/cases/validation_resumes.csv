@@ -1,0 +1,12 @@
+case,raw,expected
+valid_minimal,"[{""candidate_id"": ""c1"", ""text"": ""Python and RAG.""}]",ok
+valid_with_name,"[{""candidate_id"": ""c1"", ""text"": ""Python."", ""candidate_name"": ""Priya Menon""}]",ok
+valid_empty_pool,[],ok
+not_list,"{""candidate_id"": ""c1"", ""text"": ""Python.""}",root
+row_not_object,"[""c1""]",row
+missing_id,"[{""text"": ""Python.""}]",candidate_id
+empty_id,"[{""candidate_id"": ""  "", ""text"": ""Python.""}]",candidate_id
+id_not_string,"[{""candidate_id"": 5, ""text"": ""Python.""}]",candidate_id
+missing_text,"[{""candidate_id"": ""c1""}]",text
+text_not_string,"[{""candidate_id"": ""c1"", ""text"": 5}]",text
+name_not_string,"[{""candidate_id"": ""c1"", ""text"": ""Python."", ""candidate_name"": 5}]",candidate_name
