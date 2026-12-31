@@ -1,0 +1,6 @@
+case,gold,predicted,expected,why
+identical,a|b|c,a|b|c,1.0,the same order agrees on every pair
+one_swap,a|b|c,a|c|b,0.6666666667,one of three pairs disagrees
+reversed,a|b|c,c|b|a,0.0,every pair disagrees in a full reversal
+pair_swap,a|b,b|a,0.0,the only pair disagrees
+four_same,a|b|c|d,a|b|c|d,1.0,the same order over all six pairs

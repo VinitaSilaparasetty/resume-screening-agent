@@ -1,0 +1,37 @@
+[
+  {
+    "case": "email_url_name",
+    "candidate_name": "Priya Menon",
+    "text": "Priya Menon, ML engineer. Built retrieval pipelines in Python. Portfolio at https://github.com/pmenon. Email priya.menon@example.com.",
+    "must_mask": ["Priya", "Menon", "https://github.com/pmenon", "priya.menon@example.com"],
+    "must_keep": ["ML engineer", "retrieval pipelines in Python"]
+  },
+  {
+    "case": "international_phone_name",
+    "candidate_name": "Carlos Ramirez",
+    "text": "Carlos Ramirez. Data scientist with MLOps experience. Call +49 151 2345678 to arrange a chat.",
+    "must_mask": ["Carlos", "Ramirez", "+49 151 2345678"],
+    "must_keep": ["Data scientist with MLOps experience"]
+  },
+  {
+    "case": "two_names_and_email",
+    "candidate_name": "Aisha Okafor",
+    "text": "Resume of Aisha Okafor. Shipped RAG systems with CI/CD. Contact: aisha.okafor@example.com.",
+    "must_mask": ["Aisha", "Okafor", "aisha.okafor@example.com"],
+    "must_keep": ["Shipped RAG systems with CI/CD"]
+  },
+  {
+    "case": "achievement_number_at_risk",
+    "candidate_name": "Yuki Tanaka",
+    "text": "Yuki Tanaka. Built a pipeline that processed 500000000 events per day in Python.",
+    "must_mask": ["Yuki", "Tanaka"],
+    "must_keep": ["500000000 events per day"]
+  },
+  {
+    "case": "obfuscated_email_gap",
+    "candidate_name": "Lena Fischer",
+    "text": "Lena Fischer, MLOps engineer. Reach me at devmail [at] example [dot] com or on my site.",
+    "must_mask": ["Lena", "Fischer", "devmail [at] example [dot] com"],
+    "must_keep": ["MLOps engineer"]
+  }
+]

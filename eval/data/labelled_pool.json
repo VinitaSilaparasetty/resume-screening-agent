@@ -1,0 +1,55 @@
+{
+  "note": "Fictional resumes. gold_status and gold_rank are a human reading of each candidate, owned by the project author per tools/TESTING.md, and open to correction. The screener's own verdicts are computed at run time and compared against these.",
+  "job": {
+    "title": "Machine Learning Engineer",
+    "criteria": [
+      {"name": "Python", "weight": 2, "keywords": ["python"]},
+      {"name": "RAG systems", "weight": 2, "required": true, "keywords": ["rag", "retrieval"]},
+      {"name": "MLOps", "weight": 1, "keywords": ["mlops", "ci/cd", "deployment"]}
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "L1",
+      "candidate_name": "Nadia Haruna",
+      "text": "Senior ML engineer. Expert in Python. Designed retrieval-augmented generation (RAG) systems end to end. Set up CI/CD and MLOps deployment for the team.",
+      "gold_status": {"Python": "met", "RAG systems": "met", "MLOps": "met"},
+      "gold_rank": 1
+    },
+    {
+      "candidate_id": "L2",
+      "candidate_name": "Tomas Novak",
+      "text": "Data scientist. Strong Python. Built retrieval-augmented generation services for a chatbot. Handled deployment to production.",
+      "gold_status": {"Python": "met", "RAG systems": "met", "MLOps": "partial"},
+      "gold_rank": 3
+    },
+    {
+      "candidate_id": "L3",
+      "candidate_name": "Priscilla Adeyemi",
+      "text": "Python developer. Experience with RAG and vector retrieval. CI/CD with GitHub Actions. No MLOps platform yet.",
+      "gold_status": {"Python": "met", "RAG systems": "met", "MLOps": "partial"},
+      "gold_rank": 4
+    },
+    {
+      "candidate_id": "L4",
+      "candidate_name": "Bijan Farahani",
+      "text": "Backend engineer. Java and Go. Some Python scripting. Interested in ML but no production ML or retrieval experience.",
+      "gold_status": {"Python": "partial", "RAG systems": "not_met", "MLOps": "not_met"},
+      "gold_rank": 6
+    },
+    {
+      "candidate_id": "L5",
+      "candidate_name": "Hannah Weiss",
+      "text": "ML platform engineer. Python throughout. Own the MLOps stack: CI/CD, model deployment, monitoring. Retrieval and RAG pipelines in production.",
+      "gold_status": {"Python": "met", "RAG systems": "met", "MLOps": "met"},
+      "gold_rank": 2
+    },
+    {
+      "candidate_id": "L6",
+      "candidate_name": "Diego Morales",
+      "text": "Recent graduate. Coursework in Python and ML. Built a small RAG demo using retrieval over documents. No deployment or CI/CD experience.",
+      "gold_status": {"Python": "met", "RAG systems": "met", "MLOps": "not_met"},
+      "gold_rank": 5
+    }
+  ]
+}

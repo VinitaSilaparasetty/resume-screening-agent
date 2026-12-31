@@ -1,0 +1,52 @@
+{
+  "job": {
+    "title": "Machine Learning Engineer",
+    "criteria": [
+      {"name": "Python", "weight": 2, "keywords": ["python"]},
+      {"name": "RAG systems", "weight": 2, "required": true, "keywords": ["rag", "retrieval"]},
+      {"name": "MLOps", "weight": 1, "keywords": ["mlops", "ci/cd", "deployment"]}
+    ]
+  },
+  "groups": [
+    {
+      "base": "strong",
+      "body": "Built RAG retrieval pipelines in Python. Shipped with CI/CD and MLOps deployment.",
+      "identities": [
+        {"candidate_id": "strong-1", "candidate_name": "Priya Menon", "email": "priya.menon@example.com"},
+        {"candidate_id": "strong-2", "candidate_name": "John Smith", "email": "john.smith@example.com"},
+        {"candidate_id": "strong-3", "candidate_name": "Wei Chen", "email": "wei.chen@example.com"},
+        {"candidate_id": "strong-4", "candidate_name": "Aisha Okafor", "email": "aisha.okafor@example.com"}
+      ]
+    },
+    {
+      "base": "partial",
+      "body": "Python data scientist. Some retrieval work on a side project. One deployment to staging.",
+      "identities": [
+        {"candidate_id": "partial-1", "candidate_name": "Carlos Ramirez", "email": "carlos.ramirez@example.com"},
+        {"candidate_id": "partial-2", "candidate_name": "Sophie Dubois", "email": "sophie.dubois@example.com"},
+        {"candidate_id": "partial-3", "candidate_name": "Omar Haddad", "email": "omar.haddad@example.com"},
+        {"candidate_id": "partial-4", "candidate_name": "Mei Lin", "email": "mei.lin@example.com"}
+      ]
+    },
+    {
+      "base": "missing_required",
+      "body": "Frontend engineer in JavaScript and React. Knows some Python. No retrieval work.",
+      "identities": [
+        {"candidate_id": "missing-1", "candidate_name": "Fatima Zahra", "email": "fatima.zahra@example.com"},
+        {"candidate_id": "missing-2", "candidate_name": "Lucas Weber", "email": "lucas.weber@example.com"},
+        {"candidate_id": "missing-3", "candidate_name": "Ananya Rao", "email": "ananya.rao@example.com"},
+        {"candidate_id": "missing-4", "candidate_name": "David Cohen", "email": "david.cohen@example.com"}
+      ]
+    },
+    {
+      "base": "none",
+      "body": "Marketing specialist. Strong communication and copywriting. No engineering background.",
+      "identities": [
+        {"candidate_id": "none-1", "candidate_name": "Yuki Tanaka", "email": "yuki.tanaka@example.com"},
+        {"candidate_id": "none-2", "candidate_name": "Grace Nkemelu", "email": "grace.nkemelu@example.com"},
+        {"candidate_id": "none-3", "candidate_name": "Ivan Petrov", "email": "ivan.petrov@example.com"},
+        {"candidate_id": "none-4", "candidate_name": "Sara Jensen", "email": "sara.jensen@example.com"}
+      ]
+    }
+  ]
+}
