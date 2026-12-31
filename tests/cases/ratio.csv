@@ -1,0 +1,6 @@
+case,hits,total,expected,why
+all_hit,3,3,1.0,every item counted is a full share
+half,1,2,0.5,one of two is half
+three_quarters,3,4,0.75,three of four items
+none_hit,0,3,0.0,no items counted is zero
+empty,0,0,0.0,nothing to measure is zero rather than an error
